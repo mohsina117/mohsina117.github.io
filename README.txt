@@ -1,0 +1,1 @@
+Open index.html after extracting the entire folder. No server required. External links need internet access and working proxy settings. Email can be copied or opened in Gmail. Inventory uses local screenshots only. All six projects are retained, two on Home.
