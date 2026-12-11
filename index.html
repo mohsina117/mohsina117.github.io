@@ -6,188 +6,631 @@
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <meta content="Mohsina Jahan Sunnah — CSE student portfolio" name="description"/>
     <title>Home | Mohsina Jahan Sunnah</title>
+
     <link href="style.css" rel="stylesheet"/>
-    <script defer="" src="script.js"></script>
+    <script defer src="script.js"></script>
+
+    <style>
+        /* Homepage-only styling */
+
+        .home-page .home-section {
+            margin-top: 64px;
+            padding-top: 36px;
+            border-top: 1px solid var(--line);
+        }
+
+        .home-page .home-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            gap: 36px;
+            align-items: start;
+        }
+
+        .home-page .home-split p {
+            max-width: 65ch;
+        }
+
+        .home-page .home-about h2,
+        .home-page .home-projects h2,
+        .home-page .home-contact h2 {
+            font-size: clamp(30px, 4.4vw, 54px);
+        }
+
+        .home-page .home-skills .skill-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .home-page .home-skills > p {
+            margin-top: 8px;
+        }
+
+        .home-page .home-skills .skill {
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .home-page .home-skills .skill-row {
+            font-size: 14px;
+            align-items: baseline;
+        }
+
+        .home-page .home-skills .skill-row small {
+            text-align: right;
+            letter-spacing: 0;
+        }
+
+        .home-page .home-academics .timeline {
+            margin: 0;
+        }
+
+        .home-page .home-academics .timeline article {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .home-page .home-academics .timeline article:last-child {
+            margin-bottom: 0;
+        }
+
+        .home-page .home-academics .timeline article::before {
+            content: '';
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            left: -30px;
+            top: 9px;
+        }
+
+        .home-page .home-projects > p,
+        .home-page .home-contact p {
+            margin-top: 12px;
+        }
+
+        .home-page .home-projects .featured-heading {
+            margin: 30px 0 20px;
+            font-size: clamp(23px, 2.6vw, 32px);
+        }
+
+        .home-page .home-projects .project {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: start;
+            gap: 16px;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--tile);
+        }
+
+        .home-page .home-projects .project > img {
+            aspect-ratio: 1.3;
+            object-fit: contain;
+            background: #191816;
+        }
+
+        .home-page .home-projects .project-copy {
+            padding: 0;
+            gap: 8px;
+        }
+
+        .home-page .home-projects .project-copy h3 {
+            font-size: clamp(18px, 1.8vw, 23px);
+        }
+
+        .home-page .home-projects .project-copy p {
+            font-size: 14px;
+        }
+
+        .home-page .home-projects .project-copy small,
+        .home-page .home-projects .tech {
+            letter-spacing: 0;
+        }
+
+        .home-page .home-contact .contact-grid {
+            margin-top: 0;
+        }
+
+        .home-page .home-contact .contact-card {
+            padding: 24px;
+        }
+
+        .home-page .home-contact .contact-card h2 {
+            font-size: clamp(20px, 2.2vw, 28px);
+        }
+
+        .home-page .home-contact .contact-card p {
+            margin-top: 0;
+        }
+
+        /* Copyright */
+
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            color: #b9b8c3;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #ffffff20;
+        }
+
+        /* Tablet layout */
+
+        @media (max-width: 1000px) {
+            .home-page .home-skills .skill-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .home-page .home-projects .project {
+                grid-template-columns: 1fr;
+            }
+
+            .home-page .home-projects .project > img {
+                aspect-ratio: 1.75;
+            }
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 680px) {
+            .home-page .home-section {
+                margin-top: 42px;
+                padding-top: 28px;
+            }
+
+            .home-page .home-split,
+            .home-page .home-skills .skill-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .home-page .home-projects .project {
+                padding: 16px;
+            }
+        }
+    </style>
 </head>
 
-<body>
+<body class="home-page">
 
-<a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
 
-<header>
-    <a class="brand" href="index.html">sunnah<span>.</span></a>
+    <!-- Navigation -->
 
-    <nav aria-label="Main navigation">
-        <a aria-current="page" href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+    <header>
+        <a class="brand" href="index.html">sunnah<span>.</span></a>
 
-    <button aria-label="Toggle light or dark theme" class="theme" type="button">◐</button>
-</header>
+        <nav aria-label="Main navigation">
+            <a aria-current="page" href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+        </nav>
 
-<main id="main">
+        <button aria-label="Toggle light or dark theme"
+                class="theme"
+                type="button">◐</button>
+    </header>
 
-    <section class="hero bento">
+    <main id="main">
 
-        <div class="intro tile">
-            <span class="eyebrow">HELLO, I’M</span>
+        <!-- Hero section -->
 
-            <h1>Mohsina Jahan<br/><em>Sunnah.</em></h1>
+        <section class="hero bento">
 
-            <p>Third-year CSE student at Metropolitan University, exploring technology and discovering my strengths.</p>
+            <div class="intro tile">
 
-            <a class="button" href="projects.html">
-                Explore my work <span>↗</span>
-            </a>
-        </div>
+                <span class="eyebrow">HELLO, I’M</span>
 
-        <div aria-hidden="true" class="monogram tile">
-            <div class="orbit"></div>
-            <div class="orbit two"></div>
-            <span>MJ.</span>
-            <i>✳</i>
-        </div>
+                <h1>Mohsina Jahan<br/><em>Sunnah.</em></h1>
 
-    </section>
+                <p>
+                    Third-year CSE student at Metropolitan University,
+                    exploring technology and discovering my strengths.
+                </p>
 
-    <section class="work panel">
+                <a class="button" href="#projects">
+                    Explore my work <span>↗</span>
+                </a>
 
-        <div class="section-head">
-            <div>
-                <span class="eyebrow">ACADEMIC &amp; PRACTICE WORK</span>
-                <h2>Selected <em>projects.</em></h2>
             </div>
 
-            <a class="action" href="projects.html">View all ↗</a>
-        </div>
+            <div aria-hidden="true" class="monogram tile">
+                <div class="orbit"></div>
+                <div class="orbit two"></div>
+                <span>MJ.</span>
+                <i>✳</i>
+            </div>
 
-        <div class="projects">
+        </section>
 
-            <article class="project">
+        <!-- About section -->
 
-                <img alt="Inventory dashboard screenshot"
-                     loading="lazy"
-                     src="assets/ims/02-dashboard.png"/>
+        <section id="about" class="home-section home-split home-about">
 
-                <div class="project-copy">
+            <div>
+                <span class="eyebrow">GET TO KNOW ME</span>
+                <h2>A little <em>about me.</em></h2>
+            </div>
 
-                    <small>Full-stack · Individual academic project</small>
+            <p>
+                I'm a third-year CSE student at Metropolitan University.
+                Through coursework and individual projects, I've gained a
+                foundation in programming, web development and databases.
+                I'm currently exploring web development, UI/UX design and
+                artificial intelligence to discover where my interests
+                and strengths lie.
+            </p>
 
-                    <h3>Inventory Management System</h3>
+        </section>
 
-                    <p>A database-driven web application for organizing inventory and streamlining business operations.</p>
+        <!-- Technical toolkit -->
 
-                    <div class="tech">
-                        PHP · MySQL · HTML · CSS · phpMyAdmin · XAMPP
+        <section class="home-section home-skills">
+
+            <h2>Technical toolkit.</h2>
+
+            <p>
+                Languages and tools I have learned through coursework
+                and projects.
+            </p>
+
+            <div class="skill-grid">
+
+                <div class="skill">
+
+                    <h3>Web development</h3>
+
+                    <div class="skill-row">
+                        <span>HTML</span>
+                        <small>Intermediate</small>
                     </div>
 
-                    <a class="action" href="inventory.html">
-                        Explore project ↗
-                    </a>
+                    <div class="skill-row">
+                        <span>CSS</span>
+                        <small>Intermediate</small>
+                    </div>
+
+                    <div class="skill-row">
+                        <span>JavaScript</span>
+                        <small>Basic</small>
+                    </div>
 
                 </div>
 
-            </article>
+                <div class="skill">
 
-            <article class="project">
+                    <h3>Programming</h3>
 
-                <img alt="Student Performance AI dashboard screenshot"
-                     loading="lazy"
-                     src="assets/projects/student-performance-ai.png"
-                     style="object-fit:contain;background:#191816"/>
-
-                <div class="project-copy">
-
-                    <small>Machine learning · Individual academic project</small>
-
-                    <h3>Student Performance AI</h3>
-
-                    <p>An AI-powered academic performance analytics platform that uses Random Forest to predict student scores, simulate alternative scenarios, recommend improvements and help students plan their academic goals.</p>
-
-                    <div class="tech">
-                        Python · Machine learning · Streamlit
+                    <div class="skill-row">
+                        <span>Python</span>
+                        <small>Intermediate</small>
                     </div>
 
-                    <a class="action"
-                       href="https://student-performance-ml-2026.streamlit.app/"
+                    <div class="skill-row">
+                        <span>C</span>
+                        <small>Intermediate</small>
+                    </div>
+
+                    <div class="skill-row">
+                        <span>C++</span>
+                        <small>Intermediate</small>
+                    </div>
+
+                    <div class="skill-row">
+                        <span>Java</span>
+                        <small>Basic</small>
+                    </div>
+
+                </div>
+
+                <div class="skill">
+
+                    <h3>Data &amp; tools</h3>
+
+                    <div class="skill-row">
+                        <span>SQL</span>
+                        <small>Intermediate</small>
+                    </div>
+
+                    <div class="skill-row">
+                        <span>Git &amp; GitHub</span>
+                        <small>Basic</small>
+                    </div>
+
+                    <div class="skill-row">
+                        <span>Figma</span>
+                        <small>Basic</small>
+                    </div>
+
+                    <div class="skill-row">
+                        <span>PHP / MySQL</span>
+                        <small>Project experience</small>
+                    </div>
+
+                    <div class="skill-row">
+                        <span>phpMyAdmin / XAMPP</span>
+                        <small>Project experience</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Academic journey -->
+
+        <section class="home-section home-split home-academics">
+
+            <h2>Academic journey.</h2>
+
+            <div class="timeline">
+
+                <article>
+
+                    <small>2024 — 2027 (expected)</small>
+
+                    <h3>Metropolitan University</h3>
+
+                    <p>
+                        B.Sc. in Computer Science &amp; Engineering ·
+                        Third year, third semester
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <small>2023</small>
+
+                    <h3>Moulvibazar Government College</h3>
+
+                    <p>Higher Secondary Certificate (HSC)</p>
+
+                </article>
+
+                <article>
+
+                    <h3>Moulvibazar Jamea Islamia Alim Madrasha</h3>
+
+                    <p>Secondary School Certificate (SSC)</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Projects section -->
+
+        <section id="projects" class="home-section home-projects">
+
+            <span class="eyebrow">MY LEARNING JOURNEY</span>
+
+            <h2>Things I’ve <em>built.</em></h2>
+
+            <p>A curated collection of academic and practice projects.</p>
+
+            <h3 class="featured-heading">Featured work.</h3>
+
+            <div class="projects">
+
+                <article class="project">
+
+                    <img alt="Inventory dashboard screenshot"
+                         loading="lazy"
+                         src="assets/ims/02-dashboard.png"/>
+
+                    <div class="project-copy">
+
+                        <small>
+                            Full-stack · Individual academic project
+                        </small>
+
+                        <h3>Inventory Management System</h3>
+
+                        <p>
+                            A database-driven web application for
+                            organizing inventory and streamlining
+                            business operations.
+                        </p>
+
+                        <div class="tech">
+                            PHP · MySQL · HTML · CSS · phpMyAdmin · XAMPP
+                        </div>
+
+                        <a class="action" href="inventory.html">
+                            Explore project ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="project">
+
+                    <img alt="Student Performance AI dashboard screenshot"
+                         loading="lazy"
+                         src="assets/projects/student-performance-ai.png"/>
+
+                    <div class="project-copy">
+
+                        <small>
+                            Machine learning · Individual academic project
+                        </small>
+
+                        <h3>Student Performance AI</h3>
+
+                        <p>
+                            An AI-powered academic performance analytics
+                            platform that uses Random Forest to predict
+                            student scores, simulate alternative scenarios,
+                            recommend improvements and help students
+                            plan their academic goals.
+                        </p>
+
+                        <div class="tech">
+                            Python · Machine learning · Streamlit
+                        </div>
+
+                        <a class="action"
+                           href="https://student-performance-ml-2026.streamlit.app/"
+                           rel="noopener"
+                           target="_blank">
+                            Live demo ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Contact section -->
+
+        <section id="contact" class="home-section home-split home-contact">
+
+            <div>
+
+                <span class="eyebrow">GET IN TOUCH</span>
+
+                <h2>Let’s <em>connect.</em></h2>
+
+                <p>
+                    Feel free to reach out about academic opportunities,
+                    collaboration or a conversation.
+                </p>
+
+            </div>
+
+            <div class="contact-grid">
+
+                <a class="tile contact-card"
+                   href="mailto:mohsinajahansunnah@gmail.com">
+
+                    <small>EMAIL ↗</small>
+
+                    <h2>Say hello.</h2>
+
+                    <p>mohsinajahansunnah@gmail.com</p>
+
+                </a>
+
+                <a class="tile contact-card"
+                   href="https://github.com/mohsina117"
+                   rel="noopener"
+                   target="_blank">
+
+                    <small>GITHUB ↗</small>
+
+                    <h2>mohsina117</h2>
+
+                    <p>View my GitHub profile.</p>
+
+                </a>
+
+                <a class="tile contact-card"
+                   href="https://www.facebook.com/share/1CVDQxpnVM/"
+                   rel="noopener"
+                   target="_blank">
+
+                    <small>FACEBOOK ↗</small>
+
+                    <h2>Connect with me.</h2>
+
+                </a>
+
+                <div class="tile contact-card">
+
+                    <small>LOCATION</small>
+
+                    <h2>Sylhet, Bangladesh</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Original footer -->
+
+    <footer class="contact-footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-kicker">
+                HAVE SOMETHING IN MIND?
+            </div>
+
+            <div class="footer-title">
+                Let’s get in<br/><em>touch.</em>
+            </div>
+
+            <div class="footer-rule">
+
+                <a class="footer-round" href="contact.html">
+                    Get in touch <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="mailto:mohsinajahansunnah@gmail.com">
+                    mohsinajahansunnah@gmail.com
+                </a>
+
+                <button class="copy-email" type="button">
+                    Copy email
+                </button>
+
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mohsinajahansunnah%40gmail.com"
+                   rel="noopener"
+                   target="_blank">
+                    Gmail ↗
+                </a>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>Mohsina Jahan Sunnah · Sylhet, Bangladesh</span>
+
+                <div>
+
+                    <a href="https://github.com/mohsina117"
                        rel="noopener"
                        target="_blank">
-                        Live demo ↗
+                        GitHub ↗
                     </a>
+
+                    <a href="https://www.facebook.com/share/1CVDQxpnVM/"
+                       rel="noopener"
+                       target="_blank">
+                        Facebook ↗
+                    </a>
+
+                    <a href="#main">Top ↑</a>
 
                 </div>
 
-            </article>
+            </div>
 
-        </div>
+            <!-- Copyright notice -->
 
-    </section>
-
-</main>
-
-<footer class="contact-footer">
-
-    <div class="footer-inner">
-
-        <div class="footer-kicker">HAVE SOMETHING IN MIND?</div>
-
-        <div class="footer-title">
-            Let’s get in<br/><em>touch.</em>
-        </div>
-
-        <div class="footer-rule">
-            <a class="footer-round" href="contact.html">
-                Get in touch <span>↗</span>
-            </a>
-        </div>
-
-        <div class="footer-links">
-
-            <a href="mailto:mohsinajahansunnah@gmail.com">
-                mohsinajahansunnah@gmail.com
-            </a>
-
-            <button class="copy-email" type="button">
-                Copy email
-            </button>
-
-            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mohsinajahansunnah%40gmail.com"
-               rel="noopener"
-               target="_blank">
-                Gmail ↗
-            </a>
-
-        </div>
-
-        <div class="footer-bottom">
-
-            <span>Mohsina Jahan Sunnah · Sylhet, Bangladesh</span>
-
-            <div>
-
-                <a href="https://github.com/mohsina117"
-                   rel="noopener"
-                   target="_blank">
-                    GitHub ↗
-                </a>
-
-                <a href="https://www.facebook.com/share/1CVDQxpnVM/"
-                   rel="noopener"
-                   target="_blank">
-                    Facebook ↗
-                </a>
-
-                <a href="#main">Top ↑</a>
-
+            <div class="copyright">
+                &copy; 2026 Mohsina Jahan Sunnah. All rights reserved.
             </div>
 
         </div>
 
-    </div>
-
-</footer>
+    </footer>
 
 </body>
 </html>
